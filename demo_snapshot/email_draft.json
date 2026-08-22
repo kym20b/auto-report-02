@@ -1,0 +1,29 @@
+{
+  "subject": "[월간 리포트] CS 지표 리포트 2025-01 (확인 필요) (초안)",
+  "to": [
+    "example-recipient@example.com"
+  ],
+  "from": "example-sender@example.com",
+  "attachments": [
+    {
+      "filename": "report.md",
+      "path": "C:\\Users\\kym\\Desktop\\모두의 연구소_데이터\\auto-report-02\\.snapshot_tmp\\run_20260822_1757\\report.md",
+      "size": 13487
+    },
+    {
+      "filename": "report.pdf",
+      "path": "C:\\Users\\kym\\Desktop\\모두의 연구소_데이터\\auto-report-02\\.snapshot_tmp\\run_20260822_1757\\report.pdf",
+      "size": 60570
+    },
+    {
+      "filename": "metrics.csv",
+      "path": "C:\\Users\\kym\\Desktop\\모두의 연구소_데이터\\auto-report-02\\.snapshot_tmp\\run_20260822_1757\\metrics.csv",
+      "size": 2059
+    },
+    {
+      "filename": "comparison.csv",
+      "path": "C:\\Users\\kym\\Desktop\\모두의 연구소_데이터\\auto-report-02\\.snapshot_tmp\\run_20260822_1757\\comparison.csv",
+      "size": 1117
+    }
+  ]
+}

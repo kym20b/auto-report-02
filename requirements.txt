@@ -1,0 +1,7 @@
+streamlit
+pandas
+pyyaml
+google-cloud-bigquery
+pandas-gbq
+fpdf2
+plotly

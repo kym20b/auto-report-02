@@ -1,0 +1,87 @@
+{
+  "파일명": "usage_history_2025-01.csv",
+  "행수": 500,
+  "판정_테이블": "usage_history",
+  "기간": {
+    "시작": "2025-01",
+    "종료": "2025-01"
+  },
+  "카탈로그_생성일시": "2026-08-21T20:16:21",
+  "계산_대상_지표": [
+    {
+      "metric_id": "active_users_product",
+      "지표명": "사용 기준 활성 사용자 수",
+      "상태": "유효구간 확장 필요"
+    },
+    {
+      "metric_id": "arpu",
+      "지표명": "고객당 평균 매출",
+      "상태": "유효구간 확장 필요"
+    },
+    {
+      "metric_id": "avg_data_usage",
+      "지표명": "평균 데이터 사용량",
+      "상태": "유효구간 확장 필요"
+    },
+    {
+      "metric_id": "billed_revenue",
+      "지표명": "청구 매출",
+      "상태": "유효구간 확장 필요"
+    },
+    {
+      "metric_id": "billed_revenue_active",
+      "지표명": "활성 계약 청구 매출",
+      "상태": "유효구간 확장 필요"
+    },
+    {
+      "metric_id": "churn_revenue_loss",
+      "지표명": "이탈 손실 금액",
+      "상태": "유효구간 확장 필요"
+    },
+    {
+      "metric_id": "low_usage_customer_rate",
+      "지표명": "저사용 고객 비율",
+      "상태": "유효구간 확장 필요"
+    },
+    {
+      "metric_id": "usage_decline_rate_3m",
+      "지표명": "3개월 데이터 사용량 감소율",
+      "상태": "유효구간 확장 필요"
+    }
+  ],
+  "계산불가_지표": [],
+  "유효구간_확장": {
+    "필요여부": true,
+    "승인여부": true,
+    "승인시각": "2026-08-22T17:57:21",
+    "승인_경로": "CLI(--approve-extension)"
+  },
+  "부분_갱신_지표": [
+    {
+      "metric_id": "arpu",
+      "지표명": "고객당 평균 매출",
+      "원천": [
+        "customers",
+        "usage_history"
+      ]
+    },
+    {
+      "metric_id": "billed_revenue_active",
+      "지표명": "활성 계약 청구 매출",
+      "원천": [
+        "customers",
+        "usage_history"
+      ]
+    },
+    {
+      "metric_id": "churn_revenue_loss",
+      "지표명": "이탈 손실 금액",
+      "원천": [
+        "customers",
+        "usage_history"
+      ]
+    }
+  ],
+  "확정_시각": "2026-08-22T17:57:21",
+  "실행_방식": "CLI(run_pipeline.py)"
+}

@@ -1,0 +1,18 @@
+﻿metric_id,지표명,유형,month,value,sample_size,min_sample,status,원천,부분갱신
+acquired_customers,획득 고객 수,카운트형,2025-01,0.0,0.0,30.0,표본부족,customers,False
+acquisition_cost_total,획득 비용 합계,금액형,2025-01,0.0,0.0,,구간확장,"customer_acquisition, customers",True
+active_customers_contract,계약 기준 활성 고객 수,카운트형,2025-01,441.0,441.0,30.0,구간확장,customers,False
+active_users_product,사용 기준 활성 사용자 수,카운트형,2025-01,472.0,472.0,30.0,구간확장,usage_history,False
+arpu,고객당 평균 매출,파생형,2025-01,56984.226757369615,441.0,30.0,구간확장,"customers, usage_history",True
+autopay_adoption_rate,자동이체 등록률,비율형,2025-01,0.678,500.0,30.0,구간확장,"customers, product_events",True
+avg_data_usage,평균 데이터 사용량,수량형,2025-01,21.66607999999999,500.0,,구간확장,usage_history,False
+billed_revenue,청구 매출,금액형,2025-01,27804305.0,500.0,,구간확장,usage_history,False
+billed_revenue_active,활성 계약 청구 매출,금액형,2025-01,25130044.0,441.0,,구간확장,"customers, usage_history",True
+cac_by_channel,채널별 고객획득비용,파생형,2025-01,,,,계산오류,"customer_acquisition, customers",True
+churn_revenue_loss,이탈 손실 금액,금액형,2025-01,0.0,0.0,,구간확장,"customers, usage_history",True
+churned_customers,이탈 고객 수,카운트형,2025-01,0.0,0.0,,구간확장,customers,False
+low_usage_customer_rate,저사용 고객 비율,비율형,2025-01,0.39,500.0,30.0,구간확장,usage_history,False
+monthly_churn_rate,월별 이탈률,파생형,2025-01,0.0,441.0,30.0,구간확장,customers,False
+mrr,월 반복 수익,금액형(스톡),2025-01,27959000.0,690.0,,구간확장,subscription_events,False
+mrr_growth_rate,MRR 성장률,파생형,2025-01,0.0,690.0,,구간확장,subscription_events,False
+usage_decline_rate_3m,3개월 데이터 사용량 감소율,파생형,2025-01,-0.09042638047627187,500.0,,구간확장,usage_history,False
