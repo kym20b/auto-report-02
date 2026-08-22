@@ -14,6 +14,7 @@ push를 막고 사람이 직접 git add demo_snapshot/ && git commit 하도록 �
 
 from __future__ import annotations
 
+import json
 import shutil
 import sys
 from pathlib import Path
@@ -26,6 +27,13 @@ import run_pipeline  # noqa: E402
 DEMO_CSV = _PROJECT_ROOT / "demo_data" / "usage_history_2025-01.csv"
 SCRATCH_DIR = _PROJECT_ROOT / ".snapshot_tmp"
 SNAPSHOT_DIR = _PROJECT_ROOT / "demo_snapshot"
+
+# 데모 CSV의 대상 기간에 맞춘 고정값 — run_pipeline.py --as-of로 넘긴다.
+# 이걸 고정하지 않으면 확정_시각·생성일시가 실행마다 달라져서, 입력이 완전히
+# 같아도 report.md·report.pdf가 매번 다른 바이트가 된다. 그러면 .githooks/
+# pre-push의 git diff가 "진짜 변경"과 "그냥 다시 돌려서 생긴 시각 차이"를
+# 구분하지 못해 매번 push를 막아버린다(실제로 겪은 문제).
+FIXED_AS_OF = "2025-01-01T00:00:00"
 
 # demo_app.py가 읽는 파일 목록과 정확히 맞춘다 — 여기서 하나를 빼거나 이름을
 #바꾸면 demo_app.py도 함께 고쳐야 한다.
@@ -52,7 +60,12 @@ def main() -> int:
     SCRATCH_DIR.mkdir(parents=True)
 
     exit_code = run_pipeline.main(
-        ["--file", str(DEMO_CSV), "--approve-extension", "--output-dir", str(SCRATCH_DIR)]
+        [
+            "--file", str(DEMO_CSV),
+            "--approve-extension",
+            "--output-dir", str(SCRATCH_DIR),
+            "--as-of", FIXED_AS_OF,
+        ]
     )
     if exit_code != 0:
         print(f"오류: run_pipeline.py 실행 실패(exit {exit_code}) — 스냅샷을 갱신하지 않습니다.")
@@ -77,6 +90,17 @@ def main() -> int:
             missing.append(filename)
 
     shutil.rmtree(SCRATCH_DIR, ignore_errors=True)
+
+    # email_draft.json의 첨부 "path"는 .snapshot_tmp/run_YYYYMMDD_HHMM/처럼
+    # 실행마다 달라지는 스크래치 경로를 담고 있다 — 그대로 두면 metrics.csv
+    # 등 실제 내용이 하나도 안 바뀌었어도 이 파일만으로 git diff가 매번
+    # 발생한다. 스냅샷 안에서의 상대 경로로 정규화해 재현 가능하게 만든다.
+    email_meta_path = SNAPSHOT_DIR / "email_draft.json"
+    if email_meta_path.exists():
+        meta = json.loads(email_meta_path.read_text(encoding="utf-8"))
+        for attachment in meta.get("attachments", []):
+            attachment["path"] = f"demo_snapshot/{attachment['filename']}"
+        email_meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(f"스냅샷 갱신 완료 — {SNAPSHOT_DIR}")
     print(f"  복사됨: {', '.join(copied)}")

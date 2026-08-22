@@ -7,22 +7,22 @@
   "attachments": [
     {
       "filename": "report.md",
-      "path": "C:\\Users\\kym\\Desktop\\모두의 연구소_데이터\\auto-report-02\\.snapshot_tmp\\run_20260822_2148\\report.md",
+      "path": "demo_snapshot/report.md",
       "size": 13487
     },
     {
       "filename": "report.pdf",
-      "path": "C:\\Users\\kym\\Desktop\\모두의 연구소_데이터\\auto-report-02\\.snapshot_tmp\\run_20260822_2148\\report.pdf",
-      "size": 60550
+      "path": "demo_snapshot/report.pdf",
+      "size": 60541
     },
     {
       "filename": "metrics.csv",
-      "path": "C:\\Users\\kym\\Desktop\\모두의 연구소_데이터\\auto-report-02\\.snapshot_tmp\\run_20260822_2148\\metrics.csv",
+      "path": "demo_snapshot/metrics.csv",
       "size": 2059
     },
     {
       "filename": "comparison.csv",
-      "path": "C:\\Users\\kym\\Desktop\\모두의 연구소_데이터\\auto-report-02\\.snapshot_tmp\\run_20260822_2148\\comparison.csv",
+      "path": "demo_snapshot/comparison.csv",
       "size": 1117
     }
   ]

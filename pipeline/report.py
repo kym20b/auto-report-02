@@ -808,12 +808,19 @@ def _pdf_render_section_body(pdf: _ReportPDF, text: str) -> None:
             pdf.ln(2)
 
 
-def build_pdf(markdown: str) -> bytes:
+def build_pdf(markdown: str, creation_date=None) -> bytes:
     """리포트 마크다운(build_report()의 "markdown" 값)을 PDF 바이트로 만든다.
 
     폰트가 없으면(fonts/에 NotoSansKR-Regular.ttf·NotoSansKR-Bold.ttf가 없으면)
     FileNotFoundError를 낸다 — Malgun Gothic으로 조용히 대체하지 않는다
     (CLAUDE.md 7절 하드 제약).
+
+    creation_date를 주면 PDF 내부 메타데이터(/CreationDate)를 그 값으로 고정한다
+    — 안 주면 fpdf2가 자기 wall-clock으로 채운다. 화면에 보이는 "생성일시"는
+    이미 run_context에서 고정할 수 있는데(run_pipeline.py --as-of), PDF 안쪽
+    메타데이터만 매번 실행 시각으로 남으면 같은 입력으로 다시 만들어도 파일이
+    바이트 단위로 달라진다 — scripts/build_snapshot.py가 이 값을 고정해서 쓴다
+    (CLAUDE.md 5-5절 재현성).
     """
     font_regular = config.FONTS_DIR / "NotoSansKR-Regular.ttf"
     font_bold = config.FONTS_DIR / "NotoSansKR-Bold.ttf"
@@ -831,6 +838,8 @@ def build_pdf(markdown: str) -> bytes:
     meta_lines = [_pdf_sanitize(ln.strip()[2:].strip()) for ln in cover.splitlines() if ln.strip().startswith("- ")]
 
     pdf = _ReportPDF(format="A4")
+    if creation_date is not None:
+        pdf.set_creation_date(creation_date)
     pdf.set_auto_page_break(auto=True, margin=18)
     pdf.add_font("NotoKR", "", str(font_regular))
     pdf.add_font("NotoKR", "B", str(font_bold))

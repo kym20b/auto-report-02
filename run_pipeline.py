@@ -81,6 +81,14 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--approve-extension", action="store_true", help="유효구간 확장을 승인")
     parser.add_argument("--output-dir", help="run 폴더를 만들 위치 (기본 outputs/)")
     parser.add_argument("--skip-pdf", action="store_true", help="PDF 생성 생략")
+    parser.add_argument(
+        "--as-of",
+        help=(
+            "확정 시각·생성일시를 이 값으로 고정한다(예: 2025-01-01T00:00:00). "
+            "생략하면 항상 현재 시각을 쓴다 — scripts/build_snapshot.py처럼 같은 "
+            "입력으로 다시 실행해도 산출물이 바이트 단위로 같아야 할 때만 쓴다."
+        ),
+    )
     return parser.parse_args(argv)
 
 
@@ -163,7 +171,7 @@ def main(argv: list[str] | None = None) -> int:
     _log(f"  run 폴더: {run_dir}")
     (run_dir / file_path.name).write_bytes(file_path.read_bytes())
 
-    confirmed_at = datetime.now().isoformat(timespec="seconds")
+    confirmed_at = args.as_of or datetime.now().isoformat(timespec="seconds")
     target_metrics = [{"metric_id": r["metric_id"], "지표명": r["지표명"], "상태": r["상태"]} for r in computable]
     excluded_metrics = [{"metric_id": r["metric_id"], "지표명": r["지표명"], "이유": r["이유"]} for r in impossible]
     partial_metrics = [
@@ -277,7 +285,7 @@ def main(argv: list[str] | None = None) -> int:
         "schema_catalog": schema_catalog,
         "insights_catalog": insights_catalog,
         "run_log": run_log,
-        "생성일시": datetime.now().isoformat(timespec="seconds"),
+        "생성일시": args.as_of or datetime.now().isoformat(timespec="seconds"),
         "run_dir": str(run_dir),
     }
     report_result = report.build_report(run_context)
@@ -290,7 +298,8 @@ def main(argv: list[str] | None = None) -> int:
         _log("  PDF 생성 생략 (--skip-pdf)")
     else:
         try:
-            pdf_bytes = report.build_pdf(report_result["markdown"])
+            pdf_creation_date = datetime.fromisoformat(args.as_of) if args.as_of else None
+            pdf_bytes = report.build_pdf(report_result["markdown"], creation_date=pdf_creation_date)
             (run_dir / "report.pdf").write_bytes(pdf_bytes)
             _log(f"  PDF 생성 완료 — report.pdf ({len(pdf_bytes):,} bytes)")
         except FileNotFoundError as e:
